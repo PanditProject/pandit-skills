@@ -17,17 +17,22 @@ and get answers taken from Pandit, with a link to each record used.
 - Translates Pandit's internal field names into their readable titles, using
   Pandit's field map.
 - Cites the Pandit address of every record it uses.
+- For editors with the role "Duplicates": lists the records that may be
+  duplicates of a given record, with a verdict and the reasons for it.
 
-The skill only reads. It never changes a record and needs no user account.
+The skill only reads. It never changes a record. Reading records needs no user
+account. Listing duplicate candidates needs the editor's own Pandit login.
 
 ## Status
 
-Phase 1: reading one record and the records linked to it.
-Searching Pandit through the skill is planned for the next phase.
+- Reading one record and the records linked to it: ready.
+- Listing duplicate candidates of a record: ready, for signed-in editors.
+- Searching Pandit through the skill: planned.
 
 ## How to use
 
-1. Download the skill file from this repository.
+1. Download the skill file [`pandit-skill.md`](pandit-skill.md) from this
+   repository.
 2. Add it to your AI assistant as a skill, or as custom instructions if your
    assistant has no skills feature.
 3. Ask about a record by its Pandit address or its number, for example:
