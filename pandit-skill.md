@@ -1,6 +1,7 @@
 # Pandit Project: reading records with an AI engine
 
-Pandit (https://panditproject.org) is a prosopographical database of Indic texts: works, people, places, institutions and manuscripts from premodern South Asia. Everything below is read-only; sections 1-4 are public and anonymous (no login, no API key, no cookies), section 5 needs a login. Use `GET` requests only.
+
+Pandit (https://panditproject.org) is a prosopographical database of Indic texts: works, people, places, institutions and manuscripts from premodern South Asia. Everything below is read-only. Sections 1-4 and 6 (search) are public and anonymous (no login, no API key, no cookies); sections 5 (AI functions) and 7 (duplicate candidates) need a login. Use `GET` requests, except the one `POST` in section 5.
 
 Send an honest `User-Agent` that names your tool, and keep the request rate low (a few requests per second at most).
 
@@ -47,7 +48,44 @@ Use the record's `type` to pick the bundle under `content_types`, and a paragrap
 
 Every statement you take from a record must name its Pandit URL, `https://panditproject.org/node/<id>` (without `?_format=json`), so the scholar can open the record. For facts held in a paragraph, cite the parent record's URL. Say when a field is empty rather than guessing.
 
-## 5. Duplicate candidates (signed-in editors only)
+## 5. AI functions (signed-in users only)
+
+The one exception to the anonymous rule above. It changes no data, but it needs a signed-in Pandit user with the "use pandit ai" permission and an AI API key saved in that user's profile.
+
+```
+POST https://panditproject.org/api/pandit-ai
+Content-Type: application/json
+X-CSRF-Token: <the text returned by GET https://panditproject.org/session/token>
+
+{"command": "summarize", "args": {"ids": [101, 102]}}
+```
+
+`ids` is 1 to 10 node IDs, answered together in one AI call. Response: `{"command": "summarize", "ids": [101, 102], "text": "...", "model": "..."}`. Errors come as `{"error": "..."}`: 400 bad input, 403 not allowed or no key in the profile, 502 the AI call failed. `summarize` is the only command so far.
+
+## 6. Search
+
+When you do not know a node id, search. This is the same indexed search as the site's /search page, so it finds what that page finds:
+
+```
+GET https://panditproject.org/api/search?q=<text>&type=<bundle>&page=<n>
+```
+
+- `q`: 2 to 100 characters. Diacritics are optional, but the letters must be the right ones: `Bhāvaprakāśa` and `Bhavaprakasa` both find it, `Bhavaprakasha` does not (`sh` is a different letter from `ś`/`s`); the search covers titles, alternative names and other indexed fields, and ranks by relevance, so hits whose title is not exactly `q` (`Anubhavaprakāśa`) can come before exact ones.
+- `type` (optional): a content type from section 1, e.g. `work`. An unknown type returns HTTP 400 and the list of valid types.
+- `page` (optional): starts at 0, 20 hits per page. Keep going while `has_more` is true, and keep the hits whose `title` equals what you looked for.
+
+Returns JSON: `{"total": 5, "has_more": false, "results": [{"id": 41312, "type": "work", "title": "...", "hint": "Author: ... Language: ...", "url": "https://panditproject.org/node/41312"}]}`. Only published records appear.
+
+**Several hits can share one title** (six works are called `Bhāvaprakāśa`). They are different works. Never pick one silently:
+
+1. Read each hit's `hint` (author, year, language, discipline).
+2. If the scholar's question names an author, year or subject, keep the hits that match it.
+3. Fetch each remaining record as in section 1 (`/node/<id>?_format=json`) and read the author field (section 3 gives its title).
+4. If several still fit, answer for each one, naming its `url`, and say that the title is ambiguous.
+
+Example: "who wrote the Bhāvaprakāśa?" → search `q=Bhāvaprakāśa&type=work` (read the following pages too), keep the hits titled exactly `Bhāvaprakāśa`, then list each work with its author and its node URL (section 4).
+
+## 7. Duplicate candidates (signed-in editors only)
 
 ```
 GET https://panditproject.org/api/node/<id>/duplicates[?ai=1][&all=1][&limit=50]
@@ -73,4 +111,4 @@ curl -b jar "https://panditproject.org/api/node/<id>/duplicates"
 
 ## Not covered here
 
-Search is not part of this file. The endpoints above never change data.
+The endpoints above never change data.
