@@ -27,13 +27,26 @@ Searching Pandit through the skill is planned for the next phase.
 
 ## How to use
 
-1. Download the skill from this repository: the folder [`pandit`](pandit), which holds
-   the file [`SKILL.md`](pandit/SKILL.md).
-2. Add it to your AI assistant as a skill, or as custom instructions if your
-   assistant has no skills feature.
-3. Ask about a record by its Pandit address or its number, for example:
-   "Summarize https://panditproject.org/entity/12345/person and list the works
-   linked to it."
+**Claude (claude.ai or the desktop app)**
+
+1. Download `pandit.zip` from the [Releases](../../releases) page. The zip holds the
+   folder `pandit` with `SKILL.md` at its top.
+2. In Claude open Settings > Capabilities and turn on "Code execution and file
+   creation".
+3. Go to Customize > Skills, click "+", then "Upload a skill", and choose `pandit.zip`.
+4. Make sure the skill "pandit" is turned on.
+
+**Claude Code**
+
+Copy the folder [`pandit`](pandit) to `~/.claude/skills/pandit/`.
+
+**Other assistants**
+
+Paste the text of [`pandit/SKILL.md`](pandit/SKILL.md) into the assistant's custom
+instructions.
+
+Then ask about a record by its Pandit address or its number, for example:
+"Summarize https://panditproject.org/node/12345 and list the works linked to it."
 
 ## Accuracy
 
