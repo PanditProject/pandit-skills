@@ -1,0 +1,20 @@
+{
+  "name": "pandit-skills",
+  "owner": {
+    "name": "Pandit Project"
+  },
+  "metadata": {
+    "description": "Skills that teach an AI assistant to read the Pandit database (panditproject.org)"
+  },
+  "plugins": [
+    {
+      "name": "pandit",
+      "description": "Search and read the Pandit database: works, people, places, institutions and manuscripts of premodern South Asia. Read only, no account needed.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./pandit"
+      ]
+    }
+  ]
+}

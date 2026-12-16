@@ -27,15 +27,20 @@ password or key.
 - [`pandit/SKILL.md`](pandit/SKILL.md): the skill. The folder `pandit` is the
   whole skill.
 - [`pandit.zip`](pandit.zip): the same folder as one file, for upload.
+- [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json): lets
+  Claude install the skill from the address of this repository.
 
-Both are written by the deployment of the Pandit site, so they always match the
+All are written by the deployment of the Pandit site, so they always match the
 live site. Do not edit them here.
 
 ## How to use
 
 - **An assistant that accepts skill uploads** (for example Claude): download
   [`pandit.zip`](pandit.zip) and upload it in the assistant's skills settings.
-- **Claude Code**: copy the folder `pandit` to `~/.claude/skills/pandit/`.
+- **Claude Code**: run
+  `/plugin install pandit --marketplace PanditProject/pandit-skills`
+  (Claude Code 2.1.275 or later), or copy the folder `pandit` to
+  `~/.claude/skills/pandit/`.
 - **Any other assistant**: attach [`pandit/SKILL.md`](pandit/SKILL.md) to the
   chat, or paste its text into the assistant's custom instructions.
 
