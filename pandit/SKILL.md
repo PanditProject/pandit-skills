@@ -1,7 +1,12 @@
+---
+name: pandit
+description: "Read, search and cite records of the Pandit database (panditproject.org): works, people, places, institutions and manuscripts of premodern South Asia. Use it for any question about a Pandit record or its links."
+---
+
 # Pandit Project: reading records with an AI engine
 
 
-Pandit (https://panditproject.org) is a prosopographical database of Indic texts: works, people, places, institutions and manuscripts from premodern South Asia. Everything below is read-only. Sections 1-4 and 6 (search) are public and anonymous (no login, no API key, no cookies); sections 5 (AI functions) and 7 (duplicate candidates) need a login. Use `GET` requests, except the one `POST` in section 5.
+Pandit (https://panditproject.org) is a prosopographical database of Indic texts: works, people, places, institutions and manuscripts from premodern South Asia. Everything below is read-only and public and anonymous: no login, no password, no API key, no cookies. Use `GET` requests only.
 
 Send an honest `User-Agent` that names your tool, and keep the request rate low (a few requests per second at most).
 
@@ -48,21 +53,7 @@ Use the record's `type` to pick the bundle under `content_types`, and a paragrap
 
 Every statement you take from a record must name its Pandit URL, `https://panditproject.org/node/<id>` (without `?_format=json`), so the scholar can open the record. For facts held in a paragraph, cite the parent record's URL. Say when a field is empty rather than guessing.
 
-## 5. AI functions (signed-in users only)
-
-The one exception to the anonymous rule above. It changes no data, but it needs a signed-in Pandit user with the "use pandit ai" permission and an AI API key saved in that user's profile.
-
-```
-POST https://panditproject.org/api/pandit-ai
-Content-Type: application/json
-X-CSRF-Token: <the text returned by GET https://panditproject.org/session/token>
-
-{"command": "summarize", "args": {"ids": [101, 102]}}
-```
-
-`ids` is 1 to 10 node IDs, answered together in one AI call. Response: `{"command": "summarize", "ids": [101, 102], "text": "...", "model": "..."}`. Errors come as `{"error": "..."}`: 400 bad input, 403 not allowed or no key in the profile, 502 the AI call failed. `summarize` is the only command so far.
-
-## 6. Search
+## 5. Search
 
 When you do not know a node id, search. This is the same indexed search as the site's /search page, so it finds what that page finds:
 
@@ -84,30 +75,6 @@ Returns JSON: `{"total": 5, "has_more": false, "results": [{"id": 41312, "type":
 4. If several still fit, answer for each one, naming its `url`, and say that the title is ambiguous.
 
 Example: "who wrote the Bhāvaprakāśa?" → search `q=Bhāvaprakāśa&type=work` (read the following pages too), keep the hits titled exactly `Bhāvaprakāśa`, then list each work with its author and its node URL (section 4).
-
-## 7. Duplicate candidates (signed-in editors only)
-
-```
-GET https://panditproject.org/api/node/<id>/duplicates[?ai=1][&all=1][&limit=50]
-```
-
-Needs a logged-in session of a user with the role "Duplicates" (the same users who see the "Find duplicates" tab); anonymous requests get 403. Works for person, work, place and manuscript records. Returns:
-
-```
-{ "node": {"nid", "type", "title"}, "ai_used": false,
-  "candidates": [ { "nid", "type", "title", "url", "published",
-    "verdict": "same|likely|maybe|different", "probability": 0-1,
-    "found_by": "id|name|close|ai", "reasons": [...], "filters": [...], "ai": null } ] }
-```
-
-How to sign in (verified): the scholar gives you their Pandit username and password. Keep cookies between calls:
-
-```
-curl -c jar -b jar --data-urlencode name=USER --data-urlencode pass=PASS --data-urlencode form_id=user_login_form https://panditproject.org/user/login   # 303 = signed in
-curl -b jar "https://panditproject.org/api/node/<id>/duplicates"
-```
-
-`all=1` also lists candidates judged "different"; `ai=1` asks the AI judge too (uses the site's API key, slower). Report `verdict`, `probability` and `reasons` to the scholar and cite each candidate's `url`. Never merge records.
 
 ## Not covered here
 

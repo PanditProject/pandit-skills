@@ -1,8 +1,8 @@
 # Pandit skills
 
 Skills that teach an AI assistant to read the [Pandit](https://panditproject.org)
-database: people, works, manuscripts, places and institutions of South Asian
-intellectual history.
+database: works, people, places, institutions and manuscripts of premodern
+South Asia.
 
 A skill is a short instruction file. It tells the assistant how Pandit's records
 are built and how to fetch them, so a scholar can ask questions in plain language
@@ -10,6 +10,7 @@ and get answers taken from Pandit, with a link to each record used.
 
 ## What the skill does
 
+- Searches Pandit for a record by its name.
 - Fetches a single Pandit record as structured data (JSON).
 - Follows the links from one record to the related ones, for example from a work
   to its author or from a manuscript to its institution.
@@ -17,27 +18,29 @@ and get answers taken from Pandit, with a link to each record used.
 - Translates Pandit's internal field names into their readable titles, using
   Pandit's field map.
 - Cites the Pandit address of every record it uses.
-- For editors with the role "Duplicates": lists the records that may be
-  duplicates of a given record, with a verdict and the reasons for it.
 
-The skill only reads. It never changes a record. Reading records needs no user
-account. Listing duplicate candidates needs the editor's own Pandit login.
+The skill only reads. It never changes a record. It needs no Pandit account,
+password or key.
 
-## Status
+## Files
 
-- Reading one record and the records linked to it: ready.
-- Listing duplicate candidates of a record: ready, for signed-in editors.
-- Searching Pandit through the skill: planned.
+- [`pandit/SKILL.md`](pandit/SKILL.md): the skill. The folder `pandit` is the
+  whole skill.
+- [`pandit.zip`](pandit.zip): the same folder as one file, for upload.
+
+Both are written by the deployment of the Pandit site, so they always match the
+live site. Do not edit them here.
 
 ## How to use
 
-1. Download the skill file [`pandit-skill.md`](pandit-skill.md) from this
-   repository.
-2. Add it to your AI assistant as a skill, or as custom instructions if your
-   assistant has no skills feature.
-3. Ask about a record by its Pandit address or its number, for example:
-   "Summarize https://panditproject.org/entity/12345/person and list the works
-   linked to it."
+- **An assistant that accepts skill uploads** (for example Claude): download
+  [`pandit.zip`](pandit.zip) and upload it in the assistant's skills settings.
+- **Claude Code**: copy the folder `pandit` to `~/.claude/skills/pandit/`.
+- **Any other assistant**: attach [`pandit/SKILL.md`](pandit/SKILL.md) to the
+  chat, or paste its text into the assistant's custom instructions.
+
+Then ask, for example: "Using Pandit, who wrote the Bhāvaprakāśa?" or "Summarize
+https://panditproject.org/node/12345 and list the works linked to it."
 
 ## Accuracy
 
