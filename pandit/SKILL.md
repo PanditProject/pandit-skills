@@ -49,9 +49,20 @@ Returns JSON:
 
 Use the record's `type` to pick the bundle under `content_types`, and a paragraph's `type` for `paragraph_types`. Show the scholar the title, not the machine ID. The map is cached; fetch it once per session.
 
-## 4. Cite
+## 4. Name and cite records
 
-Every statement you take from a record must name its Pandit URL, `https://panditproject.org/node/<id>` (without `?_format=json`), so the scholar can open the record. For facts held in a paragraph, cite the parent record's URL. Say when a field is empty rather than guessing.
+Every time you name a Pandit record in your answer (a work, a person, a place, a manuscript, an institution or any other record), write three things: its title, its id, and a link to its page on panditproject.org. Write them as one link:
+
+```
+[Bhāvaprakāśa (#41312)](https://panditproject.org/node/41312)
+```
+
+- The link is `https://panditproject.org/node/<id>` (without `?_format=json`), so the scholar can open the record.
+- This holds for every record you name, also the ones a record points to (its author, its place, the institution that keeps a manuscript), and for every row of a list or a table. Never write a title without its id and link, and never an id without its title.
+- If you hold only an id (a `target_id`), fetch the record (section 1) to learn its title before you name it.
+- If the place where your answer is shown cannot show links, write the title, the id and the full address: `Bhāvaprakāśa (#41312), https://panditproject.org/node/41312`.
+
+Every statement you take from a record must name that record in this form. For facts held in a paragraph, name the parent record. Say when a field is empty rather than guessing.
 
 ## 5. Search
 
@@ -72,9 +83,9 @@ Returns JSON: `{"total": 5, "has_more": false, "results": [{"id": 41312, "type":
 1. Read each hit's `hint` (author, year, language, discipline).
 2. If the scholar's question names an author, year or subject, keep the hits that match it.
 3. Fetch each remaining record as in section 1 (`/node/<id>?_format=json`) and read the author field (section 3 gives its title).
-4. If several still fit, answer for each one, naming its `url`, and say that the title is ambiguous.
+4. If several still fit, answer for each one, naming it with its title, id and link (section 4), and say that the title is ambiguous.
 
-Example: "who wrote the Bhāvaprakāśa?" → search `q=Bhāvaprakāśa&type=work` (read the following pages too), keep the hits titled exactly `Bhāvaprakāśa`, then list each work with its author and its node URL (section 4).
+Example: "who wrote the Bhāvaprakāśa?" → search `q=Bhāvaprakāśa&type=work` (read the following pages too), keep the hits titled exactly `Bhāvaprakāśa`, then list each work and its author, each one with its title, id and link (section 4).
 
 ## Not covered here
 
